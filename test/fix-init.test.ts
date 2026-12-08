@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { describe, it } from 'node:test';
-import { checkEnv, generateExample, parseDotenv, sanitizeValue } from '@maheshmthorat/env-drift';
+import { checkEnv, generateExample, parseDotenv, sanitizeValue } from 'env-drifter';
 import { project } from './helpers.ts';
 
 describe('sanitizeValue', () => {

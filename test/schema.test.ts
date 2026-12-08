@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { inferType, parseSchema } from '@maheshmthorat/env-drift';
+import { inferType, parseSchema } from 'env-drifter';
 
 describe('inferType', () => {
   const cases: Array<[key: string, value: string, type: string]> = [

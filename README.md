@@ -1,6 +1,6 @@
 # env-drift
 
-`@maheshmthorat/env-drift`
+`env-drifter`
 
 Catch `.env` drift before it crashes your app.
 
@@ -35,23 +35,16 @@ Fix it:
   printf '%s\n' 'REDIS_URL=redis://localhost:6379' >> .env
   printf '%s\n' 'LEGACY_FLAG=1' >> .env.example
   then set real values for: API_KEY
-  or run: npx @maheshmthorat/env-drift fix
+  or run: npx env-drifter fix
 ```
 
 ## Install
 
-The package is published to GitHub Packages, which asks for a GitHub token even to install. Create a classic personal access token with the `read:packages` scope, export it as `GITHUB_TOKEN`, and add this `.npmrc` to your project (npm fills in `${GITHUB_TOKEN}` itself, so the file holds no secret):
-
-```ini
-@maheshmthorat:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-```
-
 ```sh
-npm install --save-dev @maheshmthorat/env-drift   # or as a dependency if you use loadEnv() at runtime
+npm install --save-dev env-drifter   # or as a dependency if you use loadEnv() at runtime
 ```
 
-Once it is installed, the command is `env-drift` (`npx env-drift`, or `env-drift` inside package.json scripts). Without installing it, run `npx @maheshmthorat/env-drift`; a bare `npx env-drift` would look the name up on npmjs.com instead, where it is not this package.
+Once it is installed, the command is `env-drift` (`npx env-drift`, or `env-drift` inside package.json scripts). Without installing it, run `npx env-drifter`; a bare `npx env-drift` would look the name up on npmjs.com instead, where it is not this package.
 
 ## Quick start
 
@@ -65,7 +58,7 @@ npx env-drift fix      # append what is missing, after asking
 At application startup:
 
 ```ts
-import { loadEnv } from '@maheshmthorat/env-drift';
+import { loadEnv } from 'env-drifter';
 
 const env = loadEnv<{ PORT: number; DEBUG: boolean; API_URL: string }>();
 app.listen(env.PORT);
@@ -173,14 +166,7 @@ The commands are POSIX shell (bash, zsh, sh, Git Bash). On Windows PowerShell or
 ### In CI
 
 ```yaml
-# Installing from GitHub Packages in Actions: setup-node writes the .npmrc.
-- uses: actions/setup-node@v5
-  with:
-    node-version: 24
-    registry-url: https://npm.pkg.github.com
 - run: npm ci
-  env:
-    NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 # Validate the job's environment against .env.example.
 # --strict also fails on warnings, such as a mistyped annotation.
 - run: npx env-drift --strict --process-env
@@ -210,7 +196,7 @@ Secrets are recognized by key name (`SECRET`, `TOKEN`, `PASSWORD`, `PRIVATE`, `C
 Reads `.env`, merges it with the real environment, validates against `.env.example`, and returns a frozen object of coerced values. It throws one `EnvValidationError` listing every problem, so a misconfigured deploy fails at startup with a clear message instead of later with `undefined`.
 
 ```ts
-import { loadEnv } from '@maheshmthorat/env-drift';
+import { loadEnv } from 'env-drifter';
 
 const env = loadEnv({
   envPath: '.env',               // default; a missing file is fine; false to skip files
@@ -242,7 +228,7 @@ EnvValidationError: env-drift: invalid environment (2 problems)
   PORT     .env:1          expected a port (integer 1–65535) (got "abc")
   API_URL  .env.example:3  missing from .env or the environment (expects url)
 
-Schema: .env.example. Run "npx @maheshmthorat/env-drift check" for copy-pasteable fixes.
+Schema: .env.example. Run "npx env-drifter check" for copy-pasteable fixes.
 ```
 
 `error.issues` holds the same problems as objects (`kind`, `severity`, `key`, `message`, `file`, `line`, `expected`). Messages never include secret values: values of secret-looking keys appear as `[redacted]`, URL credentials as `****`, and long values are cut short.
@@ -274,7 +260,7 @@ export interface Env {
 ```
 
 ```ts
-import { loadEnv } from '@maheshmthorat/env-drift';
+import { loadEnv } from 'env-drifter';
 import type { Env } from './env.js';
 
 export const env = loadEnv<Env>();

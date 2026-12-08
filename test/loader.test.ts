@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { EnvdriftError, EnvValidationError, loadEnv, type Issue } from '@maheshmthorat/env-drift';
+import { EnvdriftError, EnvValidationError, loadEnv, type Issue } from 'env-drifter';
 import { project } from './helpers.ts';
 
 const EXAMPLE = [

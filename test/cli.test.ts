@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { statSync } from 'node:fs';
 import { describe, it } from 'node:test';
-import { VERSION } from '@maheshmthorat/env-drift';
+import { VERSION } from 'env-drifter';
 import { cli, project } from './helpers.ts';
 
 const EXAMPLE = [
@@ -38,7 +38,7 @@ describe('env-drift check', () => {
     assert.match(result.stdout, /printf '%s\\n' 'API_URL=https:\/\/api\.example\.com' >> \.env/);
     assert.match(result.stdout, /printf '%s\\n' 'LEGACY=1' >> \.env\.example/);
     assert.match(result.stdout, /set real values for: API_KEY/);
-    assert.match(result.stdout, /or run: npx @maheshmthorat\/env-drift fix\n/);
+    assert.match(result.stdout, /or run: npx env-drifter fix\n/);
   });
 
   it('treats undocumented variables as warnings unless --strict', () => {
@@ -56,7 +56,7 @@ describe('env-drift check', () => {
     const result = cli(['--env', 'config/local.env', '--example=config/example.env'], { cwd: p.dir });
     assert.equal(result.code, 1);
     assert.match(result.stdout, />> config\/local\.env/);
-    assert.match(result.stdout, /npx @maheshmthorat\/env-drift fix --env config\/local\.env --example config\/example\.env/);
+    assert.match(result.stdout, /npx env-drifter fix --env config\/local\.env --example config\/example\.env/);
   });
 
   it('prints machine-readable JSON with --json', () => {
@@ -94,7 +94,7 @@ describe('env-drift check', () => {
     const p = project({ '.env': VALID });
     const result = cli([], { cwd: p.dir });
     assert.equal(result.code, 2);
-    assert.match(result.stderr, /\.env\.example not found .*npx @maheshmthorat\/env-drift init/);
+    assert.match(result.stderr, /\.env\.example not found .*npx env-drifter init/);
     const json = cli(['--json'], { cwd: p.dir });
     assert.equal(JSON.parse(json.stdout).error.code, 'EXAMPLE_NOT_FOUND');
   });
