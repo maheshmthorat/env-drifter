@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { createInterface, type Interface } from 'node:readline/promises';
 import { checkEnv, loadSchema, type CheckReport } from './check.js';
 import { createPalette, supportsColor, type Palette } from './color.js';
-import { EnvdriftError } from './errors.js';
+import { EnvDrifterError } from './errors.js';
 import { appendLines } from './fs.js';
 import { formatReport, reportToJson } from './report.js';
 import { generateExample } from './sanitize.js';
@@ -19,10 +19,10 @@ const FLAGS = [
   'env', 'example', 'out', 'strict', 'json', 'color', 'no-color', 'yes', 'dry-run', 'force', 'process-env', 'help', 'version',
 ];
 
-const HELP = `env-drift ${VERSION} — keep .env in sync with .env.example
+const HELP = `env-drifter ${VERSION} — keep .env in sync with .env.example
 
 Usage
-  env-drift [command] [options]
+  env-drifter [command] [options]
 
 Commands
   check   Compare .env with .env.example: missing, invalid and undocumented
@@ -188,7 +188,7 @@ async function ask(questions: ReadonlyArray<{ text: string; enabled: boolean }>)
   } catch (error) {
     if ((error as Error).name === 'AbortError') {
       process.stdout.write('\n');
-      throw new EnvdriftError('CANCELLED', 'Cancelled. Nothing was changed.');
+      throw new EnvDrifterError('CANCELLED', 'Cancelled. Nothing was changed.');
     }
     throw error;
   } finally {
@@ -211,7 +211,7 @@ async function runFix(args: CliArgs, p: Palette): Promise<number> {
   }
 
   if (!args.json) {
-    const out = [p.dim(`env-drift fix · ${args.env} vs ${args.example}`), ''];
+    const out = [p.dim(`env-drifter fix · ${args.env} vs ${args.example}`), ''];
     if (envAppend.length > 0) {
       out.push(p.bold(`Append to ${args.env} (defaults from ${args.example}):`));
       for (const line of envAppend) out.push(p.green(`  + ${line}`));
@@ -233,7 +233,7 @@ async function runFix(args: CliArgs, p: Palette): Promise<number> {
   let applyExample = exampleAppend.length > 0;
   if (!args.yes) {
     if (args.json || !process.stdin.isTTY) {
-      throw new EnvdriftError(
+      throw new EnvDrifterError(
         'NOT_INTERACTIVE',
         'fix asks before writing, but this is not an interactive terminal. Re-run with --yes to apply, or --dry-run to preview.',
       );
@@ -267,7 +267,7 @@ async function runFix(args: CliArgs, p: Palette): Promise<number> {
 function runInit(args: CliArgs, p: Palette): number {
   const envFile = resolve(args.env);
   if (!existsSync(envFile)) {
-    throw new EnvdriftError('ENV_NOT_FOUND', `${args.env} not found. init builds ${args.example} from an existing env file.`);
+    throw new EnvDrifterError('ENV_NOT_FOUND', `${args.env} not found. init builds ${args.example} from an existing env file.`);
   }
   const result = generateExample(readFileSync(envFile, 'utf8'), { sourceName: args.env });
   const exampleFile = resolve(args.example);
@@ -279,9 +279,9 @@ function runInit(args: CliArgs, p: Palette): number {
     return 0;
   }
   if (exists && !args.force) {
-    throw new EnvdriftError(
+    throw new EnvDrifterError(
       'EXAMPLE_EXISTS',
-      `${args.example} already exists. Use --force to overwrite it, or "env-drift fix" to add only what is missing.`,
+      `${args.example} already exists. Use --force to overwrite it, or "env-drifter fix" to add only what is missing.`,
     );
   }
   writeFileSync(exampleFile, result.content);
@@ -315,7 +315,7 @@ async function main(argv: readonly string[]): Promise<number> {
     args = parseArgs(argv);
   } catch (error) {
     if (!(error instanceof UsageError)) throw error;
-    process.stderr.write(`env-drift: ${error.message}\nRun "env-drift --help" for usage.\n`);
+    process.stderr.write(`env-drifter: ${error.message}\nRun "env-drifter --help" for usage.\n`);
     return 2;
   }
   if (args.help) {
@@ -337,7 +337,7 @@ async function main(argv: readonly string[]): Promise<number> {
       case 'types': return runTypes(args, p);
     }
   } catch (error) {
-    if (!(error instanceof EnvdriftError)) throw error;
+    if (!(error instanceof EnvDrifterError)) throw error;
     if (args.json) printJson({ ok: false, error: { code: error.code, message: error.message } });
     else process.stderr.write(`${createPalette(args.color ?? supportsColor(process.stderr, process.env)).red('✖')} ${error.message}\n`);
     return error.code === 'CANCELLED' ? 130 : 2;
@@ -345,7 +345,7 @@ async function main(argv: readonly string[]): Promise<number> {
 }
 
 process.stdout.on('error', (error: NodeJS.ErrnoException) => {
-  if (error.code === 'EPIPE') process.exit(0); // e.g. `env-drift check | head`
+  if (error.code === 'EPIPE') process.exit(0); // e.g. `env-drifter check | head`
   throw error;
 });
 
@@ -354,7 +354,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = code;
   },
   (error: unknown) => {
-    process.stderr.write(`env-drift: unexpected error\n${error instanceof Error ? (error.stack ?? error.message) : String(error)}\n`);
+    process.stderr.write(`env-drifter: unexpected error\n${error instanceof Error ? (error.stack ?? error.message) : String(error)}\n`);
     process.exitCode = 2;
   },
 );

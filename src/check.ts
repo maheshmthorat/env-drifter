@@ -1,5 +1,5 @@
 import { resolve } from 'node:path';
-import { EnvdriftError } from './errors.js';
+import { EnvDrifterError } from './errors.js';
 import { planFixes, type FixPlan } from './fixes.js';
 import { readOptional } from './fs.js';
 import { parseDotenv } from './parse.js';
@@ -56,9 +56,9 @@ export function checkEnv(options: CheckOptions = {}): CheckReport {
 export function loadSchema(examplePath = '.env.example', cwd = process.cwd()): Schema {
   const source = readOptional(resolve(cwd, examplePath), examplePath);
   if (source === undefined) {
-    throw new EnvdriftError(
+    throw new EnvDrifterError(
       'EXAMPLE_NOT_FOUND',
-      `${examplePath} not found in ${cwd}. It is the schema env-drift checks against; create one from your .env with "${RUN} init".`,
+      `${examplePath} not found in ${cwd}. It is the schema env-drifter checks against; create one from your .env with "${RUN} init".`,
     );
   }
   return parseSchema(source, { file: examplePath });

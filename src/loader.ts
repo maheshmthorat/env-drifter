@@ -1,5 +1,5 @@
 import { resolve } from 'node:path';
-import { EnvdriftError, EnvValidationError } from './errors.js';
+import { EnvDrifterError, EnvValidationError } from './errors.js';
 import { readOptional } from './fs.js';
 import { parseDotenv } from './parse.js';
 import { formatValidationError } from './report.js';
@@ -45,9 +45,9 @@ export function loadEnv<T = Record<string, unknown>>(options: LoadEnvOptions = {
 
   const schemaSource = readOptional(resolve(cwd, exampleFile), exampleFile);
   if (schemaSource === undefined) {
-    throw new EnvdriftError(
+    throw new EnvDrifterError(
       'EXAMPLE_NOT_FOUND',
-      `env-drift: ${exampleFile} not found in ${cwd}. loadEnv() validates against it at runtime, ` +
+      `env-drifter: ${exampleFile} not found in ${cwd}. loadEnv() validates against it at runtime, ` +
         'so ship it with your app (for example COPY it in your Dockerfile) or pass examplePath.',
     );
   }

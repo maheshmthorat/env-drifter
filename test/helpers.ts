@@ -21,7 +21,7 @@ export interface Project {
 
 /** A throwaway directory with the given files, removed after the test file finishes. */
 export function project(files: Record<string, string> = {}): Project {
-  const dir = mkdtempSync(join(tmpdir(), 'env-drift-test-'));
+  const dir = mkdtempSync(join(tmpdir(), 'env-drifter-test-'));
   created.push(dir);
   const p: Project = {
     dir,

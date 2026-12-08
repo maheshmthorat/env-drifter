@@ -9,6 +9,6 @@ export { generateExample, sanitizeValue, type GeneratedExample } from './sanitiz
 export { generateTypes } from './typegen.js';
 export { formatReport, reportToJson } from './report.js';
 export { isSecretKey } from './redact.js';
-export { EnvdriftError, EnvValidationError } from './errors.js';
+export { EnvDrifterError, EnvValidationError } from './errors.js';
 export { PACKAGE_NAME, VERSION } from './version.js';
 export type { EnvType, Issue, IssueKind, Schema, Severity, VarRule } from './types.js';

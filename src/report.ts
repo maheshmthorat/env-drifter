@@ -48,7 +48,7 @@ export function commandFor(command: string, report: Pick<CheckReport, 'envPath' 
 
 /** The human-readable `check` report. */
 export function formatReport(report: CheckReport, p: Palette = PLAIN): string {
-  const out = [p.dim(`env-drift · ${report.envPath} vs ${report.examplePath}`), ''];
+  const out = [p.dim(`env-drifter · ${report.envPath} vs ${report.examplePath}`), ''];
   if (!report.envExists) {
     out.push(p.yellow(`${report.envPath} does not exist yet, so every required variable is missing.`), '');
   }
@@ -103,7 +103,7 @@ export function reportToJson(report: CheckReport): Record<string, unknown> {
 export function formatValidationError(issues: readonly Issue[], exampleFile: string): string {
   const errors = issues.filter((issue) => issue.severity === 'error');
   return [
-    `env-drift: invalid environment (${plural(errors.length, 'problem')})`,
+    `env-drifter: invalid environment (${plural(errors.length, 'problem')})`,
     '',
     ...issueRows(errors).map((row) => `  ${row}`),
     '',

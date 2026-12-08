@@ -16,7 +16,7 @@ const EXAMPLE = [
 const VALID = 'PORT=8080\nNODE_ENV=production\nAPI_URL=https://x.dev\nAPI_KEY=k\n';
 const ANSI = /\u001b\[/;
 
-describe('env-drift check', () => {
+describe('env-drifter check', () => {
   it('exits 0 when .env matches', () => {
     const p = project({ '.env.example': EXAMPLE, '.env': VALID });
     const result = cli([], { cwd: p.dir });
@@ -107,7 +107,7 @@ describe('env-drift check', () => {
   });
 });
 
-describe('env-drift fix', () => {
+describe('env-drifter fix', () => {
   it('--yes appends missing variables and documents new ones', () => {
     const p = project({ '.env.example': EXAMPLE, '.env': 'PORT=8080\nAPI_KEY=k\nLEGACY=true' });
     const result = cli(['fix', '--yes'], { cwd: p.dir });
@@ -157,7 +157,7 @@ describe('env-drift fix', () => {
   });
 });
 
-describe('env-drift init', () => {
+describe('env-drifter init', () => {
   it('creates .env.example and will not overwrite it without --force', () => {
     const p = project({ '.env': 'PORT=8080\nAPI_KEY=sk_live_123\nDEBUG=true\n' });
     const first = cli(['init'], { cwd: p.dir });
@@ -187,7 +187,7 @@ describe('env-drift init', () => {
   });
 });
 
-describe('env-drift types', () => {
+describe('env-drifter types', () => {
   it('prints a TypeScript interface', () => {
     const p = project({ '.env.example': `${EXAMPLE}FLAGS={}\nweird.key-name=1\n` });
     const result = cli(['types'], { cwd: p.dir });
@@ -213,7 +213,7 @@ describe('usage', () => {
     const p = project();
     const help = cli(['--help'], { cwd: p.dir });
     assert.equal(help.code, 0);
-    assert.match(help.stdout, /Usage\n {2}env-drift \[command\] \[options\]/);
+    assert.match(help.stdout, /Usage\n {2}env-drifter \[command\] \[options\]/);
     assert.equal(cli(['-v'], { cwd: p.dir }).stdout.trim(), VERSION);
   });
 

@@ -1,10 +1,8 @@
-# env-drift
-
-**npm package:** `env-drifter` · **command:** `env-drift`
+# env-drifter
 
 Catch `.env` drift before it crashes your app.
 
-`env-drift` treats `.env.example` as the single source of truth. It infers a type for every variable from the example values (plus optional `# @type=…` annotations), then checks your `.env` against it: in the terminal and in CI with `npx env-drifter`, and at startup with `loadEnv()`.
+`env-drifter` treats `.env.example` as the single source of truth. It infers a type for every variable from the example values (plus optional `# @type=…` annotations), then checks your `.env` against it: in the terminal and in CI with `npx env-drifter`, and at startup with `loadEnv()`.
 
 - **Missing variables:** documented in `.env.example`, absent or empty in `.env`
 - **Invalid values:** `PORT=abc`, `API_URL=localhost:3000`, `NODE_ENV=prod` when only `development|production` are allowed
@@ -15,7 +13,7 @@ Catch `.env` drift before it crashes your app.
 
 ```text
 $ npx env-drifter
-env-drift · .env vs .env.example
+env-drifter · .env vs .env.example
 
 ✖ Missing (2)
   REDIS_URL    .env.example:9  missing from .env (expects url)
@@ -44,7 +42,7 @@ Fix it:
 npm install --save-dev env-drifter   # or as a dependency if you use loadEnv() at runtime
 ```
 
-The package is `env-drifter`, and the command it installs is `env-drift` (use that name in package.json scripts). The examples here use `npx env-drifter`, which works with or without installing. Don't run a bare `npx env-drift` where the package isn't installed: npx would look up `env-drift` on npmjs.com, which is not this package.
+The command is `env-drifter`: run it with `npx env-drifter`, with or without installing, or as `env-drifter` in package.json scripts.
 
 ## Quick start
 
@@ -103,7 +101,7 @@ DB_SCHEMA=public
 | `@required` | Required (the default). Overrides an `@optional` above the line. |
 | `@regex=^pattern$` or `@regex=/pattern/i` | The value must also match. The pattern runs to the next ` @annotation` or the end of the comment. |
 
-Other comment text becomes the variable's description (used by `env-drift types`). Typos are caught: `@optinal` is reported as `unknown annotation @optinal (did you mean @optional?)`, and an example value that fails its own annotation is reported too.
+Other comment text becomes the variable's description (used by `env-drifter types`). Typos are caught: `@optinal` is reported as `unknown annotation @optinal (did you mean @optional?)`, and an example value that fails its own annotation is reported too.
 
 ### What values pass
 
@@ -123,7 +121,7 @@ Whitespace around typed values is ignored; whitespace-only values count as empty
 ## CLI
 
 ```text
-env-drift [command] [options]
+env-drifter [command] [options]
 ```
 
 | Command | What it does |
@@ -222,7 +220,7 @@ Only variables documented in `.env.example` are returned. Optional variables tha
 A failed load throws:
 
 ```text
-EnvValidationError: env-drift: invalid environment (2 problems)
+EnvValidationError: env-drifter: invalid environment (2 problems)
 
   PORT     .env:1          expected a port (integer 1–65535) (got "abc")
   API_URL  .env.example:3  missing from .env or the environment (expects url)
@@ -278,9 +276,9 @@ The generated types assume the default `coerce: true`.
 | `inferType(key, value)`, `validateValue(rule, raw)` | The inference and validation rules on their own. |
 | `generateExample(text)`, `sanitizeValue(key, value)` | What `init` uses. |
 | `generateTypes(schema)`, `planFixes(…)`, `formatReport(report)`, `reportToJson(report)` | Building blocks of the CLI. |
-| `EnvdriftError`, `EnvValidationError` | Errors with a stable `code` (`ENV_INVALID`, `EXAMPLE_NOT_FOUND`, `READ_FAILED`). |
+| `EnvDrifterError`, `EnvValidationError` | Errors with a stable `code` (`ENV_INVALID`, `EXAMPLE_NOT_FOUND`, `READ_FAILED`). |
 
-## The dotenv format env-drift reads
+## The dotenv format env-drifter reads
 
 - `KEY=value`, `export KEY=value`, spaces around `=`
 - `'single'` (literal), `"double"` (escapes `\n` `\r` `\t` `\"` `\\`) and `` `backtick` `` quotes

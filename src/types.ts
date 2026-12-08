@@ -1,4 +1,4 @@
-/** Value types env-drift can infer or be told about with `@type=`. */
+/** Value types env-drifter can infer or be told about with `@type=`. */
 export type EnvType = 'string' | 'number' | 'port' | 'boolean' | 'url' | 'email' | 'json' | 'enum';
 
 export type IssueKind =

@@ -1,6 +1,6 @@
 import { appendFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { EnvdriftError } from './errors.js';
+import { EnvDrifterError } from './errors.js';
 
 /** Read a UTF-8 file, or undefined when it does not exist. Other failures throw. */
 export function readOptional(file: string, label: string): string | undefined {
@@ -8,7 +8,7 @@ export function readOptional(file: string, label: string): string | undefined {
     return readFileSync(file, 'utf8');
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined;
-    throw new EnvdriftError('READ_FAILED', `could not read ${label}: ${(error as Error).message}`, { cause: error });
+    throw new EnvDrifterError('READ_FAILED', `could not read ${label}: ${(error as Error).message}`, { cause: error });
   }
 }
 

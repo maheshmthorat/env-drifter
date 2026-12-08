@@ -1,6 +1,6 @@
 {
   "name": "env-drifter",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "description": "Catch .env drift before it crashes your app: a CLI that checks .env against .env.example (missing keys, type errors, undocumented keys) and a typed runtime loader. Zero dependencies.",
   "keywords": [
     "env",
@@ -25,7 +25,6 @@
     "access": "public"
   },
   "bin": {
-    "env-drift": "dist/esm/cli.js",
     "env-drifter": "dist/esm/cli.js"
   },
   "main": "./dist/cjs/index.js",
@@ -61,10 +60,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/maheshmthorat/env-drift.git"
+    "url": "git+https://github.com/maheshmthorat/env-drifter.git"
   },
-  "homepage": "https://github.com/maheshmthorat/env-drift#readme",
+  "homepage": "https://github.com/maheshmthorat/env-drifter#readme",
   "bugs": {
-    "url": "https://github.com/maheshmthorat/env-drift/issues"
+    "url": "https://github.com/maheshmthorat/env-drifter/issues"
   }
 }

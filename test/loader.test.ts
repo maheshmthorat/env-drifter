@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { EnvdriftError, EnvValidationError, loadEnv, type Issue } from 'env-drifter';
+import { EnvDrifterError, EnvValidationError, loadEnv, type Issue } from 'env-drifter';
 import { project } from './helpers.ts';
 
 const EXAMPLE = [
@@ -47,7 +47,7 @@ describe('loadEnv', () => {
       () => loadEnv({ cwd: p.dir, processEnv: {} }),
       (error: unknown) => {
         assert.ok(error instanceof EnvValidationError);
-        assert.ok(error instanceof EnvdriftError);
+        assert.ok(error instanceof EnvDrifterError);
         assert.equal(error.code, 'ENV_INVALID');
         assert.match(error.message, /invalid environment \(3 problems\)/);
         assert.match(error.message, /PORT\s+\.env:1\s+expected a port/);
@@ -112,7 +112,7 @@ describe('loadEnv', () => {
     const p = project({ '.env': VALID_ENV });
     assert.throws(
       () => loadEnv({ cwd: p.dir, processEnv: {} }),
-      (error: unknown) => error instanceof EnvdriftError && error.code === 'EXAMPLE_NOT_FOUND' && /ship it with your app/.test(error.message),
+      (error: unknown) => error instanceof EnvDrifterError && error.code === 'EXAMPLE_NOT_FOUND' && /ship it with your app/.test(error.message),
     );
   });
 });
