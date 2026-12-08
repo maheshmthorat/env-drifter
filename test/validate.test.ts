@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { parseDotenv, parseSchema, validateEnv, validateValue, type EnvType } from 'env-drifter';
+import { parseDotenv, parseSchema, validateEnv, validateValue, type EnvType } from 'env-drift';
 
 describe('validateValue', () => {
   it('coerces numbers, ports, booleans and JSON', () => {
