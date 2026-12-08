@@ -1,10 +1,10 @@
 # env-drift
 
-`env-drifter`
+**npm package:** `env-drifter` · **command:** `env-drift`
 
 Catch `.env` drift before it crashes your app.
 
-`env-drift` treats `.env.example` as the single source of truth. It infers a type for every variable from the example values (plus optional `# @type=…` annotations), then checks your `.env` against it: in the terminal and in CI with `npx env-drift`, and at startup with `loadEnv()`.
+`env-drift` treats `.env.example` as the single source of truth. It infers a type for every variable from the example values (plus optional `# @type=…` annotations), then checks your `.env` against it: in the terminal and in CI with `npx env-drifter`, and at startup with `loadEnv()`.
 
 - **Missing variables:** documented in `.env.example`, absent or empty in `.env`
 - **Invalid values:** `PORT=abc`, `API_URL=localhost:3000`, `NODE_ENV=prod` when only `development|production` are allowed
@@ -14,7 +14,7 @@ Catch `.env` drift before it crashes your app.
 - **Zero dependencies.** ESM and CommonJS. Node.js 20+.
 
 ```text
-$ npx env-drift
+$ npx env-drifter
 env-drift · .env vs .env.example
 
 ✖ Missing (2)
@@ -44,15 +44,14 @@ Fix it:
 npm install --save-dev env-drifter   # or as a dependency if you use loadEnv() at runtime
 ```
 
-Once it is installed, the command is `env-drift` (`npx env-drift`, or `env-drift` inside package.json scripts). Without installing it, run `npx env-drifter`; a bare `npx env-drift` would look the name up on npmjs.com instead, where it is not this package.
+The package is `env-drifter`, and the command it installs is `env-drift` (use that name in package.json scripts). The examples here use `npx env-drifter`, which works with or without installing. Don't run a bare `npx env-drift` where the package isn't installed: npx would look up `env-drift` on npmjs.com, which is not this package.
 
 ## Quick start
 
 ```sh
-
-npx env-drift init     # no .env.example yet? create one from .env, secrets stripped
-npx env-drift          # check .env against .env.example
-npx env-drift fix      # append what is missing, after asking
+npx env-drifter init     # no .env.example yet? create one from .env, secrets stripped
+npx env-drifter          # check .env against .env.example
+npx env-drifter fix      # append what is missing, after asking
 ```
 
 At application startup:
@@ -159,7 +158,7 @@ printf '%s\n' 'DATABASE_URL=postgres://localhost:5432/app' 'API_KEY=' >> .env
 
 `printf '%s\n'` with single-quoted arguments is safe for values containing `%`, `$`, quotes, backslashes or spaces, and if the file does not end with a newline the command adds one first (`{ echo; printf …; } >> .env`). Values written to `.env.example` go through the same sanitizer as `init`. Variables whose example value is empty are listed under "then set real values for" because appending them only creates a blank to fill in.
 
-The commands are POSIX shell (bash, zsh, sh, Git Bash). On Windows PowerShell or cmd, run `npx env-drift fix --yes` instead.
+The commands are POSIX shell (bash, zsh, sh, Git Bash). On Windows PowerShell or cmd, run `npx env-drifter fix --yes` instead.
 
 `fix` creates a new `.env` with owner-only permissions (`0600`), keeps the file's CRLF line endings, and exits with the status of a fresh check afterwards, so it exits `1` while values still need filling in.
 
@@ -169,7 +168,7 @@ The commands are POSIX shell (bash, zsh, sh, Git Bash). On Windows PowerShell or
 - run: npm ci
 # Validate the job's environment against .env.example.
 # --strict also fails on warnings, such as a mistyped annotation.
-- run: npx env-drift --strict --process-env
+- run: npx env-drifter --strict --process-env
 ```
 
 With `--process-env`, variables provided by the CI environment count as set, so no `.env` file is needed. A missing `.env` is treated as empty rather than as an error.
@@ -244,7 +243,7 @@ const env = loadEnv<{ PORT: number; DEBUG: boolean; API_URL: string }>();
 Or generate it from `.env.example` so it can never drift:
 
 ```sh
-npx env-drift types --out src/env.d.ts
+npx env-drifter types --out src/env.d.ts
 ```
 
 ```ts
