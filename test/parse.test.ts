@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { parseDotenv } from 'env-drift';
+import { parseDotenv } from 'env-drifter';
 
 describe('parseDotenv', () => {
   it('reads plain, exported and spaced assignments', () => {

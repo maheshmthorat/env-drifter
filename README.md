@@ -1,6 +1,6 @@
 # env-drift
 
-`env-drift`
+`env-drifter`
 
 Catch `.env` drift before it crashes your app.
 
@@ -35,16 +35,16 @@ Fix it:
   printf '%s\n' 'REDIS_URL=redis://localhost:6379' >> .env
   printf '%s\n' 'LEGACY_FLAG=1' >> .env.example
   then set real values for: API_KEY
-  or run: npx env-drift fix
+  or run: npx env-drifter fix
 ```
 
 ## Install
 
 ```sh
-npm install --save-dev env-drift   # or as a dependency if you use loadEnv() at runtime
+npm install --save-dev env-drifter   # or as a dependency if you use loadEnv() at runtime
 ```
 
-The command is `env-drift`: run it with `npx env-drift` (installed or not), or as `env-drift` inside package.json scripts.
+Once it is installed, the command is `env-drift` (`npx env-drift`, or `env-drift` inside package.json scripts). Without installing it, run `npx env-drifter`; a bare `npx env-drift` would look the name up on npmjs.com instead, where it is not this package.
 
 ## Quick start
 
@@ -58,7 +58,7 @@ npx env-drift fix      # append what is missing, after asking
 At application startup:
 
 ```ts
-import { loadEnv } from 'env-drift';
+import { loadEnv } from 'env-drifter';
 
 const env = loadEnv<{ PORT: number; DEBUG: boolean; API_URL: string }>();
 app.listen(env.PORT);
@@ -196,7 +196,7 @@ Secrets are recognized by key name (`SECRET`, `TOKEN`, `PASSWORD`, `PRIVATE`, `C
 Reads `.env`, merges it with the real environment, validates against `.env.example`, and returns a frozen object of coerced values. It throws one `EnvValidationError` listing every problem, so a misconfigured deploy fails at startup with a clear message instead of later with `undefined`.
 
 ```ts
-import { loadEnv } from 'env-drift';
+import { loadEnv } from 'env-drifter';
 
 const env = loadEnv({
   envPath: '.env',               // default; a missing file is fine; false to skip files
@@ -228,7 +228,7 @@ EnvValidationError: env-drift: invalid environment (2 problems)
   PORT     .env:1          expected a port (integer 1–65535) (got "abc")
   API_URL  .env.example:3  missing from .env or the environment (expects url)
 
-Schema: .env.example. Run "npx env-drift check" for copy-pasteable fixes.
+Schema: .env.example. Run "npx env-drifter check" for copy-pasteable fixes.
 ```
 
 `error.issues` holds the same problems as objects (`kind`, `severity`, `key`, `message`, `file`, `line`, `expected`). Messages never include secret values: values of secret-looking keys appear as `[redacted]`, URL credentials as `****`, and long values are cut short.
@@ -260,7 +260,7 @@ export interface Env {
 ```
 
 ```ts
-import { loadEnv } from 'env-drift';
+import { loadEnv } from 'env-drifter';
 import type { Env } from './env.js';
 
 export const env = loadEnv<Env>();

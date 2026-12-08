@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { describe, it } from 'node:test';
-import * as esm from 'env-drift';
+import * as esm from 'env-drifter';
 import { project } from './helpers.ts';
 
 const require = createRequire(import.meta.url);
 
 describe('package', () => {
   it('exposes the same API from the ESM and CommonJS builds', () => {
-    const cjs = require('env-drift') as typeof esm;
+    const cjs = require('env-drifter') as typeof esm;
     assert.deepEqual(Object.keys(cjs).sort(), Object.keys(esm).sort());
     const p = project({ '.env.example': 'PORT=3000\n', '.env': 'PORT=4000\n' });
     assert.equal(cjs.loadEnv<{ PORT: number }>({ cwd: p.dir, processEnv: {} }).PORT, 4000);
