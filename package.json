@@ -1,6 +1,6 @@
 {
   "name": "env-drifter",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Catch .env drift before it crashes your app: a CLI that checks .env against .env.example (missing keys, type errors, undocumented keys) and a typed runtime loader. Zero dependencies.",
   "keywords": [
     "env",

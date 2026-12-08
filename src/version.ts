@@ -1,5 +1,5 @@
 /** Package version. A test keeps it in sync with package.json. */
-export const VERSION = '0.1.1';
+export const VERSION = '0.1.2';
 
 /** Published package name. A test keeps it in sync with package.json. */
 export const PACKAGE_NAME = 'env-drifter';
