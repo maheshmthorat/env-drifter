@@ -1,0 +1,14 @@
+export { loadEnv, type LoadEnvOptions } from './loader.js';
+export { checkEnv, loadSchema, type CheckOptions, type CheckReport } from './check.js';
+export { validateEnv, type ValidateOptions, type ValidationResult } from './validate.js';
+export { parseDotenv, type DotenvEntry, type DotenvSyntaxError, type ParsedDotenv } from './parse.js';
+export { parseSchema, type ParseSchemaOptions } from './schema.js';
+export { describeType, inferType, validateValue, type ValueCheck } from './rules.js';
+export { planFixes, type FixPlan, type PlanFixesInput } from './fixes.js';
+export { generateExample, sanitizeValue, type GeneratedExample } from './sanitize.js';
+export { generateTypes } from './typegen.js';
+export { formatReport, reportToJson } from './report.js';
+export { isSecretKey } from './redact.js';
+export { EnvdriftError, EnvValidationError } from './errors.js';
+export { PACKAGE_NAME, VERSION } from './version.js';
+export type { EnvType, Issue, IssueKind, Schema, Severity, VarRule } from './types.js';
