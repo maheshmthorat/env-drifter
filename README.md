@@ -1,5 +1,7 @@
 # env-drifter
 
+[![npm](https://img.shields.io/npm/v/env-drifter)](https://www.npmjs.com/package/env-drifter)
+
 Catch `.env` drift before it crashes your app.
 
 `env-drifter` treats `.env.example` as the single source of truth. It infers a type for every variable from the example values (plus optional `# @type=…` annotations), then checks your `.env` against it: in the terminal and in CI with `npx env-drifter`, and at startup with `loadEnv()`.
